@@ -15,12 +15,14 @@ $ibic_build_number = require __DIR__ . '/build-number.php';
 define( 'IBIC_VERSION', '2.0.0~' . $ibic_build_number );
 define( 'IBIC_ASSETS_PATH', __DIR__ . '/assets/dist/' );
 define( 'IBIC_ASSETS_URL', plugin_dir_url( __FILE__ ) . 'assets/dist/' );
+define( 'IBIC_MIME_TYPES', array( 'image/jpeg', 'image/png' ) );
 
 require_once __DIR__ . '/includes/helper.php';
 require_once __DIR__ . '/includes/compatibility.php';
 require_once __DIR__ . '/includes/lifecycle.php';
 require_once __DIR__ . '/includes/assets.php';
 require_once __DIR__ . '/includes/media.php';
+require_once __DIR__ . '/includes/metabox.php';
 require_once __DIR__ . '/includes/rewrite.php';
 require_once __DIR__ . '/includes/admin-page.php';
 

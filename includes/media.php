@@ -22,7 +22,7 @@ function ibic_get_media_to_process_as_wp_query( $filter = 'TO_PROCESS' ) {
 	$query_params = array(
 		'post_type'      => 'attachment',
 		'post_status'    => 'inherit',
-		'post_mime_type' => array( 'image/jpeg', 'image/png' ),
+		'post_mime_type' => IBIC_MIME_TYPES,
 		'author'         => get_current_user_id(),
 		'posts_per_page' => 10,
 		// @TODO: create new table in DB and save media processed? (maybe a good way to store compression rate...).
@@ -254,6 +254,30 @@ function ibic_upload_compressed_media() {
 }
 
 /**
+ * Get list of optimized files for a media attachment
+ *
+ * @param int $post_id The attachment ID.
+ * @return array Array of optimized file paths.
+ */
+function ibic_get_optimized_files( $post_id ) {
+	$optimized_files   = array();
+	$urls              = ibic_get_media_urls( $post_id );
+	$optimized_formats = array( 'png', 'jpg', 'webp' );
+
+	foreach ( $urls as $url ) {
+		$filepath = ibic_media_url_to_path( $url );
+		foreach ( $optimized_formats as $format ) {
+			$optimized_path = $filepath . '-ibic.' . $format;
+			if ( is_file( $optimized_path ) ) {
+				$optimized_files[] = $optimized_path;
+			}
+		}
+	}
+
+	return $optimized_files;
+}
+
+/**
  * Reset media state
  *
  * @param int $post_id The post ID.
@@ -264,24 +288,34 @@ function ibic_media_reset_media_state( $post_id ) {
 }
 
 /**
- * Remove optimised files and post meta when the media is removed
+ * Remove optimized files and post meta when the media is removed
  *
  * @param int $post_id The post ID.
  */
 function ibic_media_on_delete_attachment( $post_id ) {
-	$urls = ibic_get_media_urls( $post_id );
-	// add media guid just in case the image has been edited in wp.
-	$post              = get_post( $post_id );
-	$urls []           = $post->guid;
-	$optimised_formats = array( 'png', 'jpg', 'webp' );
-	foreach ( $urls as $url ) {
-		$filepath = ibic_media_url_to_path( $url );
-		foreach ( $optimised_formats as $optimised_format ) {
-			if ( is_file( $filepath . '-ibic.' . $optimised_format ) ) {
-				wp_delete_file( $filepath . '-ibic.' . $optimised_format );
+	// Get all optimized files for this attachment.
+	$optimized_files = ibic_get_optimized_files( $post_id );
+
+	// Delete each optimized file.
+	foreach ( $optimized_files as $file_path ) {
+		if ( is_file( $file_path ) ) {
+			wp_delete_file( $file_path );
+		}
+	}
+
+	// Also check for guid-based optimized files (in case the image has been edited in wp).
+	$post = get_post( $post_id );
+	if ( $post && ! empty( $post->guid ) ) {
+		$guid_filepath     = ibic_media_url_to_path( $post->guid );
+		$optimized_formats = array( 'png', 'jpg', 'webp' );
+		foreach ( $optimized_formats as $format ) {
+			$optimized_path = $guid_filepath . '-ibic.' . $format;
+			if ( is_file( $optimized_path ) ) {
+				wp_delete_file( $optimized_path );
 			}
 		}
 	}
+
 	ibic_media_reset_media_state( $post_id );
 }
 
