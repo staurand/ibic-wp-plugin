@@ -1,0 +1,162 @@
+/* Modal overlay */
+.ibic-modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.6);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 100000; /* WordPress admin uses high z-index values */
+	animation: ibic-modal-fade-in 0.2s ease-out;
+}
+
+/* Modal container */
+.ibic-modal-container {
+	position: relative;
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	max-width: 90vw;
+	max-height: 90vh;
+	width: min(800px, 100%);
+	height: auto;
+	display: flex;
+	flex-direction: column;
+	animation: ibic-modal-slide-up 0.3s ease-out;
+}
+
+/* Modal header */
+.ibic-modal-header {
+	padding: 20px 20px 10px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.ibic-modal-title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: #1e1e1e;
+}
+
+/* Modal content */
+.ibic-modal-content {
+	padding: 20px;
+	overflow: auto;
+	flex: 1;
+}
+
+/* Close button */
+.ibic-modal-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: transparent;
+	border: none;
+	padding: 8px;
+	cursor: pointer;
+	color: #666;
+	z-index: 1;
+	transition: all 0.2s ease;
+	border-radius: 3px;
+	line-height: 1;
+}
+
+.ibic-modal-close:hover {
+	background-color: #f0f0f0;
+	color: #000;
+}
+
+.ibic-modal-close:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.ibic-modal-close .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+}
+
+/* Animations */
+@keyframes ibic-modal-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes ibic-modal-slide-up {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+/* For image comparison modal specifically */
+.ibic-compare-modal .ibic-modal-container {
+	width: 90vw;
+	max-width: 1200px;
+	height: auto;
+}
+
+.ibic-compare-modal .ibic-modal-content {
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 400px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+	.ibic-modal-container {
+		max-width: 95vw;
+		max-height: 95vh;
+		margin: 10px;
+	}
+
+	.ibic-modal-header {
+		padding: 15px 15px 10px;
+	}
+
+	.ibic-modal-content {
+		padding: 15px;
+	}
+
+	.ibic-compare-modal .ibic-modal-container {
+		width: 95vw;
+	}
+}
+
+/* WordPress admin compatibility */
+.wp-admin .ibic-modal-overlay {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Ensure modal content doesn't inherit unwanted WordPress admin styles */
+.ibic-modal-container * {
+	box-sizing: border-box;
+}
+
+/* Loading state */
+.ibic-modal-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 200px;
+	color: #666;
+}
+
+.ibic-modal-loading .spinner {
+	float: none;
+	margin: 0 10px 0 0;
+}

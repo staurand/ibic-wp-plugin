@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import ImageCompare from './ImageCompare';
+import CompareModal from './CompareModal';
 
 /**
  * Render the IBIC Image Compare component
@@ -61,8 +62,66 @@ const renderIbicImageCompare = (config) => {
 	);
 };
 
-// Expose the render function to the window object for use in WordPress
+/**
+ * Render the IBIC Image Compare Modal
+ *
+ * @param {string} elementId - ID of the DOM element to render into
+ * @param {Object} config - Configuration object
+ * @param {string} config.originalImage - URL of the original image
+ * @param {string} config.compressedImage - URL of the compressed image
+ * @param {number} config.originalSize - Size of original image in bytes
+ * @param {number} config.compressedSize - Size of compressed image in bytes
+ * @param {Object} config.labels - Custom labels for the component
+ * @param {Function} config.onClose - Callback when modal is closed
+ */
+const renderIbicCompareModal = (elementId, config) => {
+	const {
+		originalImage,
+		compressedImage,
+		originalSize,
+		compressedSize,
+		labels,
+		onClose = () => {}
+	} = config;
+
+	const element = document.getElementById(elementId);
+
+	if (!element) {
+		console.error(`IBIC Compare Modal: Element with ID "${elementId}" not found`);
+		return;
+	}
+
+	if (!originalImage || !compressedImage) {
+		console.error('IBIC Compare Modal: Both originalImage and compressedImage URLs are required');
+		return;
+	}
+
+	const handleClose = () => {
+		// Unmount the React component
+		ReactDOM.unmountComponentAtNode(element);
+		// Call the provided onClose callback
+		onClose();
+	};
+
+	ReactDOM.render(
+		<React.StrictMode>
+			<CompareModal
+				isOpen={true}
+				onClose={handleClose}
+				originalImage={originalImage}
+				compressedImage={compressedImage}
+				originalSize={originalSize}
+				compressedSize={compressedSize}
+				labels={labels}
+			/>
+		</React.StrictMode>,
+		element
+	);
+};
+
+// Expose the render functions to the window object for use in WordPress
 window.renderIbicImageCompare = renderIbicImageCompare;
+window.renderIbicCompareModal = renderIbicCompareModal;
 
 // Also export for module usage
-export { ImageCompare, renderIbicImageCompare };
+export { ImageCompare, CompareModal, renderIbicImageCompare, renderIbicCompareModal };

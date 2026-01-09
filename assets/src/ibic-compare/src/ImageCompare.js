@@ -114,7 +114,7 @@ const ImageCompare = ({
 			style={{
 				width,
 				height,
-				aspectRatio: height === 'auto' ? 1 : null,
+				aspectRatio: height === 'auto' ? 3/2 : null,
 			}}
 		>
 			{/* Image containers */}
@@ -156,6 +156,7 @@ const ImageCompare = ({
 				ref={sliderRef}
 			>
 				<button
+					type="button"
 					className="ibic-image-compare__slider-handle"
 					onMouseDown={handleMouseDown}
 					onTouchStart={handleTouchStart}
