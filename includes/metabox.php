@@ -203,7 +203,7 @@ function ibic_media_metabox_content( $post ) {
 
 		// Add reset button.
 		echo '<p>';
-		echo '<button type="button" class="button" id="ibic-reset-media" data-media-id="' . esc_attr( $post->ID ) . '">';
+		echo '<button type="button" class="button-link button-link-delete" id="ibic-reset-media" data-media-id="' . esc_attr( $post->ID ) . '">';
 		echo esc_html__( 'Reset compression status', 'in-browser-image-compression' );
 		echo '</button>';
 		echo '</p>';
