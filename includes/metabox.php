@@ -70,6 +70,13 @@ function ibic_enqueue_metabox_scripts( $hook ) {
 	);
 
 	wp_set_script_translations( 'ibic-compare-js', 'in-browser-image-compression' );
+
+	wp_enqueue_style(
+		'ibic-metabox-css',
+		plugin_dir_url( IBIC_FILE ) . '/assets/css/metabox.css',
+		array(),
+		IBIC_VERSION
+	);
 }
 add_action( 'admin_enqueue_scripts', 'ibic_enqueue_metabox_scripts' );
 
@@ -100,17 +107,17 @@ function ibic_media_metabox_content( $post ) {
 	wp_nonce_field( 'ibic_media_metabox', 'ibic_media_metabox_nonce' );
 
 	// Display status.
-	echo '<div class="ibic-metabox-content">';
+	echo '<div class="ibic-metabox__content">';
 
 	if ( '1' === $is_processed ) {
 		if ( $has_error ) {
-			echo '<div class="ibic-status" style="margin-top: 18px;">';
+			echo '<div class="ibic-metabox__status">';
 			echo '<span class="dashicons dashicons-warning" style="color: #d63638;"></span> ';
 			echo '<strong>' . esc_html__( 'Compression failed', 'in-browser-image-compression' ) . '</strong>';
 			echo '<p style="margin-top: 5px;">' . esc_html( $has_error ) . '</p>';
 			echo '</div>';
 		} else {
-			echo '<div class="ibic-status" style="margin-top: 18px;">';
+			echo '<div class="ibic-metabox__status">';
 			echo '<span class="dashicons dashicons-yes" style="color: #00a32a;"></span> ';
 			echo '<strong>' . esc_html__( 'Compressed', 'in-browser-image-compression' ) . '</strong>';
 			echo '</div>';
@@ -208,7 +215,7 @@ function ibic_media_metabox_content( $post ) {
 		echo '</button>';
 		echo '</p>';
 	} else {
-		echo '<div class="ibic-status">';
+		echo '<div class="ibic-metabox__status">';
 		echo '<span class="dashicons dashicons-clock" style="color: #2271b1;"></span> ';
 		echo '<strong>' . esc_html__( 'Not yet compressed', 'in-browser-image-compression' ) . '</strong>';
 		echo '</div>';
