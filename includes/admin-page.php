@@ -5,6 +5,10 @@
  * @package Ibic
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // Exit if accessed directly
+
 /**
  * Register Image compression admin page.
  *

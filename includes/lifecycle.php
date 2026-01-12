@@ -5,6 +5,10 @@
  * @package Ibic
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+} // Exit if accessed directly
+
 /**
  * Function called when the plugin is activated.
  * Write rewrite rules to .htaccess file and check plugin compatibility

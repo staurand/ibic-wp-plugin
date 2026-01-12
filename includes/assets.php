@@ -36,10 +36,7 @@ function ibic_enqueue_admin_script() {
 		wp_enqueue_script( 'ibic-admin-config-js' );
 		wp_add_inline_script(
 			'ibic-admin-config-js',
-			<<<SCRIPT
-window.IBIC_ADMIN_CONFIG = $ibic_admin_config;
-SCRIPT
-			,
+			"window.IBIC_ADMIN_CONFIG = $ibic_admin_config;",
 			'before'
 		);
 
