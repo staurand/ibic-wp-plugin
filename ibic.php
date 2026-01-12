@@ -4,7 +4,7 @@
  * Plugin URI:      https://github.com/staurand/ibic-wp-plugin
  * Description:     Compress your images in your browser!
  * Author:          Stéphane Taurand
- * Version:         2.0.0
+ * Version:         2.1.0
  * License:         GPLv2 or later
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -12,7 +12,7 @@
  */
 
 $ibic_build_number = require __DIR__ . '/build-number.php';
-define( 'IBIC_VERSION', '2.0.0~' . $ibic_build_number );
+define( 'IBIC_VERSION', '2.1.0~' . $ibic_build_number );
 define( 'IBIC_FILE', __FILE__ );
 define( 'IBIC_ASSETS_PATH', __DIR__ . '/assets/dist/' );
 define( 'IBIC_ASSETS_URL', plugin_dir_url( __FILE__ ) . 'assets/dist/' );
