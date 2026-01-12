@@ -34,7 +34,7 @@ module.exports = function( grunt ) {
 				files: [
 					{
 						expand: true,
-						src: ['**', '!ibic-ui-list/**'],
+						src: ['**', '!ibic-ui-list/**', '!ibic-compare/**'],
 						dest: 'assets/dist/',
 						cwd: './assets/src/',
 					},
