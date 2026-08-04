@@ -1,12 +1,12 @@
 # In Browser Image Compression #
-**Contributors:** [staurand](https://profiles.wordpress.org/staurand/)
-**Tags:** image optimization, webp
-**Requires at least:** 6.6
-**Tested up to:** 6.8
-**Requires PHP:** 7.4
-**Stable tag:** 2.0.0
-**License:** GPLv2 or later
-**License URI:** https://www.gnu.org/licenses/gpl-2.0.html
+**Contributors:** [staurand](https://profiles.wordpress.org/staurand/)  
+**Tags:** image optimization, webp  
+**Requires at least:** 6.6  
+**Tested up to:** 7.0  
+**Requires PHP:** 7.4  
+**Stable tag:** 2.1.1  
+**License:** GPLv2 or later  
+**License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
 Compress your images in your browser!
 
@@ -51,6 +51,14 @@ jpg and png are supported and will be optimized.
 1. The media compression status page
 
 ## Changelog ##
+
+### 2.1.1 ###
+* Fix: wrong uploaded path for the optimized images when uploaded through the editor
+* WordPress 7.1 compatibility
+
+### 2.1.0 ###
+* The media attachment screen now has a meta box to display the compression status and allows comparing original and compressed images
+* WordPress 6.9 compatibility
 
 ### 2.0.0 ###
 * The media compression status page now displays errors in a separate list
