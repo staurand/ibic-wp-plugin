@@ -55,3 +55,6 @@ add_filter( 'debug_information', 'ibic_compatibility_debug_information', 10, 1 )
 
 // Add admin page.
 add_action( 'admin_menu', 'ibic_admin_page_register' );
+
+// Disable native client side processing.
+add_filter( 'wp_client_side_media_processing_enabled', '__return_false' );
