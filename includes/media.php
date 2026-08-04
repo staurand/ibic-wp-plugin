@@ -229,15 +229,14 @@ function ibic_upload_compressed_media() {
 			}
 
 			$tmp_file_path = $files['media']['tmp_name'][ $index ][ $file_format ];
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-			$bits = file_get_contents( $tmp_file_path );
 
 			if ( is_file( $filepath ) ) {
 				wp_delete_file( $filepath );
 			}
-
-			$upload_result = wp_upload_bits( basename( $filepath ), null, $bits, get_the_date( 'Y/m', $post_id ) );
-			if ( $upload_result['error'] ) {
+			$dirname = dirname( $original_file_path );
+			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			$move_new_file = @move_uploaded_file( $tmp_file_path, path_join( $dirname, basename( $filepath ) ) );
+			if ( false === $move_new_file ) {
 				/* translators: %s: file path */
 				ibic_upload_compressed_media_failed( sprintf( __( 'Could not write file %s', 'in-browser-image-compression' ), $filepath ), $post_id );
 			}
