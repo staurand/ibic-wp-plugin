@@ -181,6 +181,11 @@ function ibic_upload_compressed_media() {
 		wp_die();
 	}
 
+	$file_system = ibic_init_file_system();
+	if ( ! $file_system ) {
+		ibic_upload_compressed_media_failed( __( 'Filesystem method is not direct', 'in-browser-image-compression' ) );
+	}
+
 	$post_id    = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
 	$medium_url = wp_get_attachment_url( $post_id );
 	if ( ! $medium_url ) {
@@ -211,12 +216,12 @@ function ibic_upload_compressed_media() {
 			continue;
 		}
 		$original_file_path = ibic_media_url_to_path( $url );
-		$medium_dir         = trailingslashit( dirname( $original_file_path ) );
+		$medium_dir         = dirname( $original_file_path );
 		$medium_filename    = basename( $url );
 
 		foreach ( array_keys( $files['media']['name'][ $index ] ) as $file_format ) {
 			$new_file_name = sanitize_file_name( $medium_filename . '-ibic.' . $file_format );
-			$filepath      = $medium_dir . $new_file_name;
+			$new_filepath  = path_join( $medium_dir, $new_file_name );
 			$wp_filetype   = wp_check_filetype( $medium_filename );
 			if ( ! $wp_filetype['ext'] && ! current_user_can( 'unfiltered_upload' ) ) {
 				continue;
@@ -229,16 +234,22 @@ function ibic_upload_compressed_media() {
 			}
 
 			$tmp_file_path = $files['media']['tmp_name'][ $index ][ $file_format ];
-
-			if ( is_file( $filepath ) ) {
-				wp_delete_file( $filepath );
+			$bits          = $file_system->get_contents( $tmp_file_path );
+			if ( is_file( $new_filepath ) ) {
+				wp_delete_file( $new_filepath );
 			}
-			$dirname = dirname( $original_file_path );
-			// phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			$move_new_file = @move_uploaded_file( $tmp_file_path, path_join( $dirname, basename( $filepath ) ) );
-			if ( false === $move_new_file ) {
+			$time = null;
+			if ( get_option( 'uploads_use_yearmonth_folders' ) ) {
+				$new_filepath = explode( '/', $new_filepath );
+				array_pop( $new_filepath ); // remove filename.
+				$month = array_pop( $new_filepath ); // get month.
+				$year  = array_pop( $new_filepath ); // get year.
+				$time  = $year . '/' . $month;
+			}
+			$result = wp_upload_bits( $new_file_name, null, $bits, $time );
+			if ( isset( $result['error'] ) && $result['error'] ) {
 				/* translators: %s: file path */
-				ibic_upload_compressed_media_failed( sprintf( __( 'Could not write file %s', 'in-browser-image-compression' ), $filepath ), $post_id );
+				ibic_upload_compressed_media_failed( sprintf( __( 'Could not write file %s', 'in-browser-image-compression' ), $new_filepath ), $post_id );
 			}
 		}
 	}
@@ -371,4 +382,36 @@ function ibic_ajax_media_completion_status() {
 		);
 	}
 	wp_die();
+}
+
+/**
+ * Return WP_Filesystem_Direct instance if it's the method chosen.
+ *
+ * @return false|\WP_Filesystem_Direct
+ */
+function ibic_init_file_system() {
+	global $wp_filesystem;
+	$filesystem_method = get_filesystem_method();
+	if ( 'direct' !== $filesystem_method ) {
+		return false;
+	}
+
+	if ( ! $wp_filesystem ) {
+		require_once ABSPATH . '/wp-admin/includes/file.php';
+
+		// Same approach as in WP Core: https://github.com/WordPress/wordpress-develop/blob/6.2/src/wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php#L853-L869.
+		ob_start();
+		$filesystem_credentials_available = request_filesystem_credentials( self_admin_url() );
+		ob_end_clean();
+
+		if ( ! $filesystem_credentials_available ) {
+			return false;
+		}
+
+		if ( ! \WP_Filesystem() ) {
+			return false;
+		}
+	}
+
+	return $wp_filesystem;
 }
